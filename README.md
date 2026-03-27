@@ -8,31 +8,24 @@ Constructor for TON Sites with:
 - DNS bind flow UI (DNS txHash recorded; real on-chain bind requires TON wallet tx integration)
 - Release history per project
 
-## Run (dev)
+## Deploy on Vercel (production)
 
-Two processes:
+This project now uses Vercel serverless routes in `api/*` for create/edit/publish/link flows.
 
-### API
+Required env vars in Vercel:
 
-```bat
-set PORT=8787
-node server\index.mjs
-```
+- `KV_REST_API_URL`
+- `KV_REST_API_TOKEN`
 
-### UI
+Those are provided automatically when you add Vercel KV to the project.
+
+## Run (local UI only)
 
 ```bat
 npm run dev
 ```
 
 UI: `http://localhost:5173`
-API: `http://localhost:8787`
-
-If `npm install` fails due to network restrictions, you can reuse the already present root `node_modules` by creating a junction:
-
-```bat
-mklink /J node_modules C:\Users\leviv\node_modules
-```
 
 ## Build UI and publish as TON Site
 
@@ -41,9 +34,8 @@ npm run build
 node scripts\publish-ui-to-ton-storage.mjs --storage-daemon=C:\path\to\storage-daemon --dir=C:\Users\leviv\tonsite\dist
 ```
 
-## Env
+## Important
 
-Create `.env` (see `.env.example`):
-
-- `STORAGE_DAEMON_BIN` path to `storage-daemon` to create real `bag_id`
-- `VITE_API_BASE_URL` so the TON-hosted UI can call your HTTP API
+- `Publish to TON Storage` currently generates a deterministic `bagId` placeholder in API (for product flow stability).
+- `Link TON DNS` currently stores a deterministic tx hash placeholder.
+- Final on-chain TON Storage upload + TON DNS write needs dedicated TON worker integration.
